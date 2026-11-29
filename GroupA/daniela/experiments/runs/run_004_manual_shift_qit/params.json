@@ -1,0 +1,230 @@
+{
+  "Note composite QIT_WPPSI": {
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "best_cv_mae": 10.52545733481761
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 10.0
+      },
+      "best_cv_mae": 10.514504186711633
+    },
+    "ElasticNet": {
+      "best_params": {
+        "model__alpha": 1.0,
+        "model__l1_ratio": 0.5
+      },
+      "best_cv_mae": 10.49106763613434
+    },
+    "BayesianRidge": {
+      "best_params": {},
+      "best_cv_mae": 10.489969703557556
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__max_depth": 10,
+        "model__min_samples_split": 2,
+        "model__n_estimators": 200
+      },
+      "best_cv_mae": 11.297342334726245
+    },
+    "LightGBM": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 31
+      },
+      "best_cv_mae": 11.201870934540747
+    },
+    "XGBoost": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      },
+      "best_cv_mae": 11.154636859893799
+    },
+    "SVR": {
+      "best_params": {
+        "model__C": 1,
+        "model__gamma": "scale",
+        "model__kernel": "rbf"
+      },
+      "best_cv_mae": 10.381891045967226
+    }
+  },
+  "Note composite QIV_WPPSI": {
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "best_cv_mae": 11.650245332126435
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 1.0
+      },
+      "best_cv_mae": 11.584625465223873
+    },
+    "ElasticNet": {
+      "best_params": {
+        "model__alpha": 1.0,
+        "model__l1_ratio": 0.9
+      },
+      "best_cv_mae": 11.595216146920123
+    },
+    "BayesianRidge": {
+      "best_params": {},
+      "best_cv_mae": 11.64609476749425
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__max_depth": 10,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 100
+      },
+      "best_cv_mae": 12.335913684074027
+    },
+    "LightGBM": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 31
+      },
+      "best_cv_mae": 12.783606479037175
+    },
+    "XGBoost": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      },
+      "best_cv_mae": 12.206214189529419
+    },
+    "SVR": {
+      "best_params": {
+        "model__C": 0.1,
+        "model__gamma": "scale",
+        "model__kernel": "rbf"
+      },
+      "best_cv_mae": 11.62454726567065
+    }
+  },
+  "Note composite QIP_WPPSI": {
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "best_cv_mae": 10.101314351615688
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 10.0
+      },
+      "best_cv_mae": 9.914971110449834
+    },
+    "ElasticNet": {
+      "best_params": {
+        "model__alpha": 1.0,
+        "model__l1_ratio": 0.9
+      },
+      "best_cv_mae": 10.010159321721162
+    },
+    "BayesianRidge": {
+      "best_params": {},
+      "best_cv_mae": 10.061228680425785
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__max_depth": 10,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 200
+      },
+      "best_cv_mae": 11.128515844709774
+    },
+    "LightGBM": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 31
+      },
+      "best_cv_mae": 10.813133220314722
+    },
+    "XGBoost": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      },
+      "best_cv_mae": 10.960779190063477
+    },
+    "SVR": {
+      "best_params": {
+        "model__C": 0.1,
+        "model__gamma": "scale",
+        "model__kernel": "rbf"
+      },
+      "best_cv_mae": 9.91234116282903
+    }
+  },
+  "Rang percentile QIT_WPPSI": {
+    "Ridge": {
+      "best_params": {
+        "model__alpha": 100.0
+      },
+      "best_cv_mae": 23.55369410624658
+    },
+    "Lasso": {
+      "best_params": {
+        "model__alpha": 10.0
+      },
+      "best_cv_mae": 23.184859198587844
+    },
+    "ElasticNet": {
+      "best_params": {
+        "model__alpha": 1.0,
+        "model__l1_ratio": 0.1
+      },
+      "best_cv_mae": 23.461531049884957
+    },
+    "BayesianRidge": {
+      "best_params": {},
+      "best_cv_mae": 23.493008255642497
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__max_depth": 10,
+        "model__min_samples_split": 5,
+        "model__n_estimators": 200
+      },
+      "best_cv_mae": 24.442407944096367
+    },
+    "LightGBM": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 100,
+        "model__num_leaves": 31
+      },
+      "best_cv_mae": 24.64523745271475
+    },
+    "XGBoost": {
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      },
+      "best_cv_mae": 24.744162479190962
+    },
+    "SVR": {
+      "best_params": {
+        "model__C": 10,
+        "model__gamma": "scale",
+        "model__kernel": "rbf"
+      },
+      "best_cv_mae": 23.25022605201302
+    }
+  }
+}

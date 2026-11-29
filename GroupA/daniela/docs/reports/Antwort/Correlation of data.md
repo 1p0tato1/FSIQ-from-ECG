@@ -1,7 +1,32 @@
 # Features vs IQ
+
+> **Correction (2026-11-29).** This study was run with the old group-only WPPSI
+> target names. The column called `Note composite_WPPSI` was **QIV (verbal IQ)**,
+> not QIT (FSIQ); `Rang percentile_WPPSI` was the QIV percentile; `NS Verb._WPPSI`
+> and `NS Perf._WPPSI` were the COM and CUB subtests. The correlations below are
+> therefore **not FSIQ correlations**. They must be relabelled or rerun with
+> `Note composite QIT_WPPSI` before being used as evidence about FSIQ. See
+> `personal-work/2026-11-29_Correccion_targets_WPPSI_v1.md`.
+
+## QIT (FSIQ) rerun — 2026-11-29
+
+Same auto-shift table (190 children, 61 numeric features), target
+`Note composite QIT_WPPSI`:
+
+- mean |r| = 0.042
+- max |r| = 0.147 (`Rég à la naissance_Linear`, n = 188)
+- no feature survives Benjamini–Hochberg FDR (min Pearson q = 0.868,
+  min Spearman q = 0.998)
+- permutation null (2,000 shuffles, best of 61): mean max |r| = 0.169,
+  95th percentile = 0.230; observed max 0.147, permutation p = 0.71
+
+The “no signal” conclusion therefore holds for QIT as well. The old table below
+is still useful, but it is a QIV/COM/CUB/QIV-percentile table, not an FSIQ table.
+Output: `FSIQ-from-ECG/data/correlation_features_vs_QIT.csv`.
+
 All correlations are weak (|r| < 0.17). No feature survives FDR correction (all `significative_fdr = False`).
 
-![[Pasted image 20261106154905.png]]
+![[C_Correlation_per_feature.png]]
 
 ## Top 15 features by correlation with IQ
 
@@ -29,7 +54,7 @@ All correlations are weak (|r| < 0.17). No feature survives FDR correction (all 
 # Linear Operations vs IQ
 Top correlations driven by `Maturation Pulm / Prmatur` ratio (n=15, very small sample). No combination survives FDR correction. Results with n=15 are unreliable; n=51 rows (last 4) have significant p-values but low Spearman correlation.
 
-![[Pasted image 20261108161834.png]]
+![[C_Correlation_linear.png]]
 
 ## Top 20 lineal operations (n ≥ 10) from 67221 operations
 

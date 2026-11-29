@@ -9,7 +9,7 @@
 #   python -m src.preprocessing --shift-repair auto
 #   python -m src.merge --source clean_data_auto
 #   python -m src.features --source clean_data_auto
-#   python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift
+#   python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit
 
 project:
   root: "../../.."
@@ -25,12 +25,17 @@ merge:
 features:
   # The trainer loops over every target.  `target_col` is kept for the
   # documented single-target schema and as a fallback.
-  target_col: "Note composite_WPPSI"
+  #
+  # The WPPSI file has two header rows.  The names below combine the group
+  # label (row 1) with the real variable name (row 2), so they are unambiguous.
+  # Do NOT use the old group-only names: "Note composite_WPPSI" was QIV
+  # (verbal IQ), not QIT (FSIQ).
+  target_col: "Note composite QIT_WPPSI"
   targets:
-    - "Note composite_WPPSI"      # Full-scale IQ
-    - "NS Verb._WPPSI"            # Verbal IQ
-    - "NS Perf._WPPSI"            # Performance IQ
-    - "Rang percentile_WPPSI"     # Percentile rank
+    - "Note composite QIT_WPPSI"   # Full-scale IQ (FSIQ / QIT)
+    - "Note composite QIV_WPPSI"   # Verbal IQ (QIV)
+    - "Note composite QIP_WPPSI"   # Performance IQ (QIP)
+    - "Rang percentile QIT_WPPSI"  # FSIQ percentile rank
   corr_threshold: 0.95
   id_columns:
     - "Numéro"
@@ -64,12 +69,25 @@ models:
   svr: true
 
 runs:
+  # Legacy runs: their target names came from the first (group-label) header
+  # row, so "Note composite_WPPSI" was QIV, not QIT.  Kept for traceability.
   - id: run_001_auto_shift
     preprocessing:
       shift_repair: auto
     source: clean_data_auto
 
   - id: run_002_manual_shift
+    preprocessing:
+      shift_repair: manual
+    source: clean_data_manual
+
+  # Corrected runs: WPPSI columns combine both header rows (see src/merge.py).
+  - id: run_003_auto_shift_qit
+    preprocessing:
+      shift_repair: auto
+    source: clean_data_auto
+
+  - id: run_004_manual_shift_qit
     preprocessing:
       shift_repair: manual
     source: clean_data_manual

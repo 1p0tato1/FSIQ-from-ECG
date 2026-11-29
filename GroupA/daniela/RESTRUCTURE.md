@@ -1,4 +1,12 @@
 Project Restructure Prompt: GroupA/daniela/
+
+> **Correction (2026-11-29).** This document is the historical restructure plan.
+> Its examples still use the old group-only WPPSI target names. The WPPSI file
+> has two header rows; the merge now combines them. `Note composite_WPPSI` was
+> QIV (verbal IQ), not QIT (FSIQ). Current targets and corrected runs are in
+> `README.md`, `experiments/config.yaml` and
+> `personal-work/2026-11-29_Correccion_targets_WPPSI_v1.md`.
+
 # 1. Context & Goal
 Restructure the ML exploration workspace at GroupA/daniela/ into a clean, reproducible, experiment-tracking layout. The current state is a flat directory with duplicated preprocessing scripts, result markdowns full of copy-pasted terminal output, per-target notebooks scattered in date-named subfolders, and no machine-readable experiment tracking.
 

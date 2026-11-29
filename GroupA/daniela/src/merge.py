@@ -69,12 +69,60 @@ def save_with_headers(headers: pd.DataFrame, data: pd.DataFrame,
                encoding=ENCODING, lineterminator="\n")
 
 
+def _wppsi_column_names(headers: pd.DataFrame) -> list[str]:
+    """Combine the two WPPSI header rows into unique, readable column names.
+
+    The WPPSI export has a first row with group labels that are only written in
+    the first cell of each merged block (``NS Verb.``, ``NS Perf.``,
+    ``Note composite``, ``Rang percentile``, ``Intervalle de confiance``) and a
+    second row with the actual variable names (``QIV``, ``QIP``, ``QIT``,
+    ``NCL``, ``COM``, ``CUB``, ...).  Using only the first row silently maps
+    every group to its first sub-column: for example ``Note composite`` became
+    QIV (verbal IQ) instead of QIT (FSIQ).
+
+    Forward-fill the group labels, then combine them with the second-row
+    variable name so that each column is unambiguous.
+    """
+    if len(headers) == 0:
+        return []
+    groups = [str(value).strip() for value in headers.iloc[0]]
+    if len(headers) > 1:
+        variables = [str(value).strip() for value in headers.iloc[1]]
+    else:
+        variables = [""] * len(groups)
+
+    filled_groups: list[str] = []
+    current = ""
+    for group in groups:
+        if group:
+            current = group
+        filled_groups.append(current)
+
+    names: list[str] = []
+    for i in range(max(len(filled_groups), len(variables))):
+        group = filled_groups[i] if i < len(filled_groups) else ""
+        variable = variables[i] if i < len(variables) else ""
+        if group and variable:
+            names.append(f"{group} {variable}")
+        elif variable:
+            names.append(variable)
+        elif group:
+            # Empty sub-label inside a merged block (e.g. CI lower/upper).
+            names.append(f"{group} Col{i}")
+        else:
+            names.append(f"Col{i}")
+    return names
+
+
 def prepare_dataframe(headers: pd.DataFrame, data: pd.DataFrame, source_tag: str,
-                      skip_coding_row: bool = False) -> pd.DataFrame:
+                      skip_coding_row: bool = False,
+                      combine_headers: bool = False) -> pd.DataFrame:
     """Turn raw headers + data into a suffixed DataFrame.
 
     ``source_tag`` is appended to every non-key column.  For HRV files
     ``skip_coding_row`` removes the first data row (the "M/F", "0/1" coding row).
+    ``combine_headers`` is used for the WPPSI file, whose real variable names are
+    in the second header row below the merged group labels.
     """
     df = data.copy()
     if skip_coding_row:
@@ -83,14 +131,21 @@ def prepare_dataframe(headers: pd.DataFrame, data: pd.DataFrame, source_tag: str
     # Use column 0 (subject number) as the key; keep it as a regular column too.
     df[COL_NUMBER] = df[COL_NUMBER].str.strip()
 
-    header_row = [str(h).strip() for h in headers.iloc[0]] if len(headers) > 0 else []
-    names = []
-    for i in range(df.shape[1]):
-        if i < len(header_row) and header_row[i] != "":
-            names.append(header_row[i])
-        else:
-            names.append(f"Col{i}")
-    df.columns = names
+    if combine_headers:
+        names = _wppsi_column_names(headers)
+    else:
+        header_row = [str(h).strip() for h in headers.iloc[0]] if len(headers) > 0 else []
+        names = []
+        for i in range(df.shape[1]):
+            if i < len(header_row) and header_row[i] != "":
+                names.append(header_row[i])
+            else:
+                names.append(f"Col{i}")
+
+    # Guard against a header shorter than the data block.
+    for i in range(len(names), df.shape[1]):
+        names.append(f"Col{i}")
+    df.columns = names[:df.shape[1]]
 
     # Standardise the key column name so all sources merge on the same column.
     df = df.rename(columns={df.columns[COL_NUMBER]: KEY_COLUMN_NAME})
@@ -107,8 +162,9 @@ def check_dob(merged: pd.DataFrame, verbose: bool = True) -> int:
     """Compare the DOB columns that survived the merge; return mismatch count.
 
     HRV sources name the column ``DDN_*``.  The WPPSI file has a two-row header
-    (group labels first, sub-labels second); the merge uses the group-label row,
-    so its DOB column is ``Col2_WPPSI``.  Include it explicitly.
+    (group labels first, sub-labels second); after the header rows are combined
+    its DOB column is ``DDN_WPPSI``.  The old positional name ``Col2_WPPSI`` is
+    kept as a fallback for merged files produced before the header fix.
     """
     dob_cols = [c for c in merged.columns
                 if c == "DDN" or c.startswith("DDN_") or c.endswith("_DDN")]
@@ -147,7 +203,8 @@ def run(folder: str | Path, source: str, how: str = "inner",
     say = print if verbose else (lambda *a, **k: None)
 
     w_header, w_data = read_raw(src_dir / RESULTS_FILE, WPPSI_HEADER_ROWS)
-    wppi = prepare_dataframe(w_header, w_data, source_tag="_WPPSI")
+    wppi = prepare_dataframe(w_header, w_data, source_tag="_WPPSI",
+                             combine_headers=True)
 
     l_header, l_data = read_raw(src_dir / LINEAR_FILE, HRV_HEADER_ROWS)
     linear = prepare_dataframe(l_header, l_data, source_tag="_Linear",

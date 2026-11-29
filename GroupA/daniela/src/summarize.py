@@ -67,6 +67,11 @@ def build_summary(runs_dir: str | Path | None = None) -> str:
     # ---------------------------------------------------------------- overview
     lines.append("## Runs")
     lines.append("")
+    lines.append("> **Legacy runs.** `run_001_*` and `run_002_*` used the old "
+                 "group-only WPPSI names; their `Note composite_WPPSI` target was "
+                 "QIV (verbal IQ), not QIT (FSIQ). The corrected runs are "
+                 "`run_003_auto_shift_qit` and `run_004_manual_shift_qit`.")
+    lines.append("")
     lines.append("| Run | Source | Children | Features | Best models | Commit |")
     lines.append("|---|---|---:|---:|---|---|")
     for run in runs:
@@ -137,14 +142,16 @@ def build_summary(runs_dir: str | Path | None = None) -> str:
     lines.append("")
     lines.append("The old result documents (now in `docs/reports/archive/legacy_results/`) "
                  "reported, for the auto-shift data with feature selection done "
-                 "**before** CV:")
+                 "**before** CV. Their labels were wrong: `Note composite_WPPSI` "
+                 "was QIV (verbal IQ), not QIT, and `NS Verb._WPPSI` / "
+                 "`NS Perf._WPPSI` were the COM / CUB subtests.")
     lines.append("")
-    lines.append("| Target | Best legacy model | Legacy MAE |")
-    lines.append("|---|---|---:|")
-    lines.append("| `Note composite_WPPSI` | BayesianRidge | 11.64 |")
-    lines.append("| `NS Verb._WPPSI` | BayesianRidge | 2.16 |")
-    lines.append("| `NS Perf._WPPSI` | BayesianRidge | 1.72 |")
-    lines.append("| `Rang percentile_WPPSI` | BayesianRidge | 23.66 |")
+    lines.append("| Old label | Actual variable | Best legacy model | Legacy MAE |")
+    lines.append("|---|---|---|---:|")
+    lines.append("| `Note composite_WPPSI` | QIV (verbal IQ) | BayesianRidge | 11.64 |")
+    lines.append("| `NS Verb._WPPSI` | COM subtest | BayesianRidge | 2.16 |")
+    lines.append("| `NS Perf._WPPSI` | CUB subtest | BayesianRidge | 1.72 |")
+    lines.append("| `Rang percentile_WPPSI` | QIV percentile | BayesianRidge | 23.66 |")
     lines.append("")
     lines.append("Use these as a sanity floor, not as a target: the new numbers "
                  "cannot be directly compared because the leakage was removed.")

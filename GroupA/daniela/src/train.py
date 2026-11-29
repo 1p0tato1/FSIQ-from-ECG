@@ -4,7 +4,7 @@
 
 Everything is driven by ``experiments/config.yaml``::
 
-    python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift
+    python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit
 
 For every target the script
 

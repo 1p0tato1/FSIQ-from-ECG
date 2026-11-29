@@ -33,7 +33,7 @@ Read from `experiments/config.yaml`:
 | Key | Default | Meaning |
 |---|---|---|
 | `features.targets` | four WPPSI scores | Targets kept in the output and used by the trainer |
-| `features.target_col` | `Note composite_WPPSI` | Fallback when `targets` is absent |
+| `features.target_col` | `Note composite QIT_WPPSI` | Fallback when `targets` is absent |
 | `features.corr_threshold` | `0.95` | Drop one of each feature pair with `|corr|` above this |
 | `features.id_columns` | `Numéro`, `Monogramme_*` | Identifier columns preserved but never used as features |
 

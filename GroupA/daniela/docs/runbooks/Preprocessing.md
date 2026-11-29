@@ -99,8 +99,9 @@ existing files and reuses them instead of overwriting the hand edits. Use
 `--overwrite` only when you deliberately want a fresh unrepaired copy.
 
 The legacy hand-repaired files from `data/clean_data_m_shifted/` were migrated
-to `data/clean_data_manual/` during the restructure, so `run_002_manual_shift`
-reproduces the previous manual-shift experiment.
+to `data/clean_data_manual/` during the restructure. `run_002_manual_shift`
+reproduces the previous manual-shift experiment but uses the old (wrong) target
+labels; `run_004_manual_shift_qit` is the corrected run.
 
 ## Functions preserved
 

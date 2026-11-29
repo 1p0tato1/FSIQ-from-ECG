@@ -1,0 +1,50 @@
+{
+  "Note composite QIT_WPPSI": [
+    "x0",
+    "x1",
+    "x3",
+    "x5",
+    "x6",
+    "x13",
+    "x31",
+    "x33",
+    "x47",
+    "x53"
+  ],
+  "Note composite QIV_WPPSI": [
+    "x3",
+    "x5",
+    "x6",
+    "x10",
+    "x13",
+    "x16",
+    "x21",
+    "x28",
+    "x33",
+    "x48"
+  ],
+  "Note composite QIP_WPPSI": [
+    "x0",
+    "x1",
+    "x3",
+    "x4",
+    "x6",
+    "x33",
+    "x40",
+    "x47",
+    "x49",
+    "x53"
+  ],
+  "Rang percentile QIT_WPPSI": [
+    "x0",
+    "x1",
+    "x3",
+    "x5",
+    "x6",
+    "x33",
+    "x35",
+    "x37",
+    "x47",
+    "x53"
+  ]
+}

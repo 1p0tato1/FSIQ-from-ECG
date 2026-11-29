@@ -1,4 +1,4 @@
-![[Pasted image 20261106154905.png]]
+![[C_Correlation_per_feature.png]]
 ```shell
 --- Top 15 features by correlation with IQ ---
                       feature    group   n  pearson_r  pearson_p  spearman_rho  spearman_p  pearson_p_fdr  pearson_significative_fdr  spearman_p_fdr  spearman_significative_fdr  abs_pearson
