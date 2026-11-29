@@ -1,6 +1,6 @@
 # Experiment summary
 
-Generated: 2026-11-18 11:53
+Generated: 2026-11-29 21:06
 
 Metrics are computed on out-of-fold predictions with feature selection **inside** each CV fold. They are therefore more conservative than the old notebook tables, which selected features once on the full dataset.
 
@@ -8,10 +8,14 @@ Negative R² means the model is worse than predicting the training-fold mean —
 
 ## Runs
 
+> **Legacy runs.** `run_001_*` and `run_002_*` used the old group-only WPPSI names; their `Note composite_WPPSI` target was QIV (verbal IQ), not QIT (FSIQ). The corrected runs are `run_003_auto_shift_qit` and `run_004_manual_shift_qit`.
+
 | Run | Source | Children | Features | Best models | Commit |
 |---|---|---:|---:|---|---|
 | `run_001_auto_shift` | `clean_data_auto` | 190 | 59 | Note composite_WPPSI: Lasso, NS Verb._WPPSI: Lasso, NS Perf._WPPSI: SVR, Rang percentile_WPPSI: ElasticNet | `0d93d250` |
 | `run_002_manual_shift` | `clean_data_manual` | 191 | 59 | Note composite_WPPSI: SVR, NS Verb._WPPSI: SVR, NS Perf._WPPSI: Lasso, Rang percentile_WPPSI: SVR | `0d93d250` |
+| `run_003_auto_shift_qit` | `clean_data_auto` | 190 | 59 | Note composite QIT_WPPSI: Lasso, Note composite QIV_WPPSI: Lasso, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: BayesianRidge | `123ff5e3` |
+| `run_004_manual_shift_qit` | `clean_data_manual` | 191 | 59 | Note composite QIT_WPPSI: BayesianRidge, Note composite QIV_WPPSI: SVR, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: Ridge | `123ff5e3` |
 
 ## Best model per target
 
@@ -44,6 +48,34 @@ Selection criterion: lowest mean outer-fold MAE (`cv_mae_mean`).
 |---|---|---:|---:|---:|---:|---:|---:|
 | `run_001_auto_shift` | ElasticNet | 23.698 | 27.611 | -0.038 | 0.009 | -0.034 | 0.663 |
 | `run_002_manual_shift` | SVR | 23.525 | 27.620 | -0.036 | -0.030 | 0.004 | 1.700 |
+
+### Note composite QIT_WPPSI
+
+| Run | Best model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | Lasso | 10.541 | 13.131 | -0.017 | -0.108 | -0.141 | 0.457 |
+| `run_004_manual_shift_qit` | BayesianRidge | 10.451 | 13.177 | -0.026 | 0.002 | -0.008 | 1.490 |
+
+### Note composite QIV_WPPSI
+
+| Run | Best model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | Lasso | 11.730 | 14.525 | -0.028 | -0.029 | -0.138 | 0.807 |
+| `run_004_manual_shift_qit` | SVR | 11.625 | 14.368 | 0.001 | 0.030 | 0.049 | 1.025 |
+
+### Note composite QIP_WPPSI
+
+| Run | Best model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | SVR | 10.051 | 12.653 | -0.013 | -0.112 | -0.157 | 0.495 |
+| `run_004_manual_shift_qit` | SVR | 9.920 | 12.562 | -0.004 | -0.114 | -0.110 | 1.620 |
+
+### Rang percentile QIT_WPPSI
+
+| Run | Best model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | BayesianRidge | 22.655 | 26.409 | -0.007 | 0.076 | 0.004 | 0.562 |
+| `run_004_manual_shift_qit` | Ridge | 22.663 | 26.289 | 0.002 | 0.110 | 0.085 | 1.947 |
 
 ## All models
 
@@ -131,16 +163,100 @@ Selection criterion: lowest mean outer-fold MAE (`cv_mae_mean`).
 | `run_002_manual_shift` | LightGBM | 25.147 | 29.708 | -0.198 | -0.104 | -0.100 | 2.537 | 189 |
 | `run_002_manual_shift` | XGBoost | 25.486 | 30.881 | -0.295 | -0.103 | -0.109 | 2.176 | 189 |
 
+### Note composite QIT_WPPSI
+
+| Run | Model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std | n |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | Lasso | 10.541 | 13.131 | -0.017 | -0.108 | -0.141 | 0.457 | 190 |
+| `run_003_auto_shift_qit` | SVR | 10.575 | 13.268 | -0.038 | -0.085 | -0.076 | 0.544 | 190 |
+| `run_003_auto_shift_qit` | BayesianRidge | 10.589 | 13.371 | -0.054 | -0.038 | -0.122 | 0.587 | 190 |
+| `run_003_auto_shift_qit` | ElasticNet | 10.603 | 13.385 | -0.057 | -0.055 | -0.123 | 0.553 | 190 |
+| `run_003_auto_shift_qit` | Ridge | 10.643 | 13.510 | -0.077 | -0.042 | -0.116 | 0.619 | 190 |
+| `run_003_auto_shift_qit` | RandomForest | 11.245 | 14.279 | -0.203 | -0.061 | -0.065 | 0.396 | 190 |
+| `run_003_auto_shift_qit` | XGBoost | 11.283 | 14.257 | -0.199 | -0.045 | -0.057 | 0.515 | 190 |
+| `run_003_auto_shift_qit` | LightGBM | 11.333 | 14.057 | -0.165 | -0.027 | -0.025 | 0.890 | 190 |
+| `run_004_manual_shift_qit` | BayesianRidge | 10.451 | 13.177 | -0.026 | 0.002 | -0.008 | 1.490 | 191 |
+| `run_004_manual_shift_qit` | Ridge | 10.474 | 13.245 | -0.036 | 0.008 | 0.005 | 1.462 | 191 |
+| `run_004_manual_shift_qit` | Lasso | 10.491 | 13.069 | -0.009 | -0.126 | -0.118 | 1.557 | 191 |
+| `run_004_manual_shift_qit` | ElasticNet | 10.515 | 13.267 | -0.040 | -0.051 | -0.046 | 1.483 | 191 |
+| `run_004_manual_shift_qit` | SVR | 10.520 | 13.276 | -0.041 | 0.022 | 0.045 | 1.576 | 191 |
+| `run_004_manual_shift_qit` | LightGBM | 11.187 | 14.189 | -0.189 | -0.044 | -0.041 | 1.871 | 191 |
+| `run_004_manual_shift_qit` | RandomForest | 11.654 | 14.527 | -0.247 | -0.123 | -0.120 | 1.891 | 191 |
+| `run_004_manual_shift_qit` | XGBoost | 11.703 | 14.805 | -0.295 | -0.146 | -0.110 | 2.159 | 191 |
+
+### Note composite QIV_WPPSI
+
+| Run | Model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std | n |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | Lasso | 11.730 | 14.525 | -0.028 | -0.029 | -0.138 | 0.807 | 190 |
+| `run_003_auto_shift_qit` | ElasticNet | 11.794 | 14.655 | -0.046 | -0.045 | -0.087 | 0.832 | 190 |
+| `run_003_auto_shift_qit` | BayesianRidge | 11.868 | 14.714 | -0.055 | -0.049 | -0.083 | 0.821 | 190 |
+| `run_003_auto_shift_qit` | Ridge | 11.950 | 14.825 | -0.071 | -0.044 | -0.074 | 0.843 | 190 |
+| `run_003_auto_shift_qit` | SVR | 12.045 | 14.842 | -0.073 | -0.102 | -0.159 | 0.944 | 190 |
+| `run_003_auto_shift_qit` | XGBoost | 12.366 | 15.328 | -0.144 | 0.010 | 0.011 | 0.654 | 190 |
+| `run_003_auto_shift_qit` | RandomForest | 12.839 | 15.822 | -0.219 | -0.099 | -0.124 | 0.902 | 190 |
+| `run_003_auto_shift_qit` | LightGBM | 13.156 | 15.874 | -0.227 | -0.068 | -0.097 | 0.571 | 190 |
+| `run_004_manual_shift_qit` | SVR | 11.625 | 14.368 | 0.001 | 0.030 | 0.049 | 1.025 | 191 |
+| `run_004_manual_shift_qit` | Lasso | 11.660 | 14.436 | -0.009 | -0.126 | -0.079 | 0.955 | 191 |
+| `run_004_manual_shift_qit` | ElasticNet | 11.696 | 14.538 | -0.023 | -0.022 | 0.005 | 0.860 | 191 |
+| `run_004_manual_shift_qit` | BayesianRidge | 11.712 | 14.496 | -0.017 | -0.009 | 0.010 | 0.861 | 191 |
+| `run_004_manual_shift_qit` | Ridge | 11.720 | 14.533 | -0.022 | 0.016 | 0.028 | 0.837 | 191 |
+| `run_004_manual_shift_qit` | LightGBM | 12.557 | 15.539 | -0.169 | -0.065 | -0.081 | 0.957 | 191 |
+| `run_004_manual_shift_qit` | XGBoost | 12.604 | 15.580 | -0.175 | -0.062 | -0.074 | 0.923 | 191 |
+| `run_004_manual_shift_qit` | RandomForest | 12.752 | 15.948 | -0.231 | -0.093 | -0.087 | 1.141 | 191 |
+
+### Note composite QIP_WPPSI
+
+| Run | Model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std | n |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | SVR | 10.051 | 12.653 | -0.013 | -0.112 | -0.157 | 0.495 | 190 |
+| `run_003_auto_shift_qit` | Lasso | 10.197 | 12.807 | -0.038 | -0.189 | -0.168 | 0.560 | 190 |
+| `run_003_auto_shift_qit` | BayesianRidge | 10.345 | 12.927 | -0.057 | -0.097 | -0.126 | 0.586 | 190 |
+| `run_003_auto_shift_qit` | ElasticNet | 10.353 | 12.942 | -0.060 | -0.099 | -0.139 | 0.596 | 190 |
+| `run_003_auto_shift_qit` | Ridge | 10.417 | 13.042 | -0.076 | -0.077 | -0.114 | 0.593 | 190 |
+| `run_003_auto_shift_qit` | RandomForest | 11.064 | 14.086 | -0.255 | -0.131 | -0.128 | 0.624 | 190 |
+| `run_003_auto_shift_qit` | XGBoost | 11.084 | 14.174 | -0.271 | -0.089 | -0.091 | 0.538 | 190 |
+| `run_003_auto_shift_qit` | LightGBM | 11.394 | 14.322 | -0.298 | -0.129 | -0.139 | 0.816 | 190 |
+| `run_004_manual_shift_qit` | SVR | 9.920 | 12.562 | -0.004 | -0.114 | -0.110 | 1.620 | 191 |
+| `run_004_manual_shift_qit` | Lasso | 9.954 | 12.610 | -0.011 | -0.143 | -0.122 | 1.640 | 191 |
+| `run_004_manual_shift_qit` | ElasticNet | 10.145 | 12.892 | -0.057 | -0.118 | -0.148 | 1.711 | 191 |
+| `run_004_manual_shift_qit` | BayesianRidge | 10.164 | 12.880 | -0.055 | -0.097 | -0.123 | 1.712 | 191 |
+| `run_004_manual_shift_qit` | Ridge | 10.260 | 13.021 | -0.078 | -0.090 | -0.119 | 1.703 | 191 |
+| `run_004_manual_shift_qit` | LightGBM | 10.739 | 13.481 | -0.156 | -0.023 | -0.048 | 1.976 | 191 |
+| `run_004_manual_shift_qit` | RandomForest | 10.756 | 13.929 | -0.234 | -0.110 | -0.089 | 1.971 | 191 |
+| `run_004_manual_shift_qit` | XGBoost | 10.758 | 13.717 | -0.197 | -0.047 | -0.073 | 2.221 | 191 |
+
+### Rang percentile QIT_WPPSI
+
+| Run | Model | MAE | RMSE | R² | Pearson | Spearman | CV MAE std | n |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `run_003_auto_shift_qit` | BayesianRidge | 22.655 | 26.409 | -0.007 | 0.076 | 0.004 | 0.562 | 189 |
+| `run_003_auto_shift_qit` | Ridge | 22.707 | 26.686 | -0.028 | 0.076 | 0.012 | 0.397 | 189 |
+| `run_003_auto_shift_qit` | ElasticNet | 22.728 | 26.611 | -0.022 | 0.068 | 0.005 | 0.385 | 189 |
+| `run_003_auto_shift_qit` | XGBoost | 22.758 | 27.280 | -0.074 | 0.122 | 0.106 | 1.129 | 189 |
+| `run_003_auto_shift_qit` | Lasso | 23.012 | 26.514 | -0.015 | -0.008 | -0.112 | 0.757 | 189 |
+| `run_003_auto_shift_qit` | SVR | 23.089 | 27.066 | -0.058 | 0.033 | 0.062 | 0.864 | 189 |
+| `run_003_auto_shift_qit` | RandomForest | 23.180 | 27.816 | -0.117 | 0.065 | 0.067 | 0.688 | 189 |
+| `run_003_auto_shift_qit` | LightGBM | 23.983 | 28.734 | -0.192 | 0.002 | 0.017 | 1.033 | 189 |
+| `run_004_manual_shift_qit` | Ridge | 22.663 | 26.289 | 0.002 | 0.110 | 0.085 | 1.947 | 190 |
+| `run_004_manual_shift_qit` | ElasticNet | 22.684 | 26.251 | 0.005 | 0.103 | 0.077 | 1.991 | 190 |
+| `run_004_manual_shift_qit` | BayesianRidge | 22.692 | 26.284 | 0.003 | 0.095 | 0.073 | 2.009 | 190 |
+| `run_004_manual_shift_qit` | SVR | 22.822 | 26.398 | -0.006 | 0.037 | 0.030 | 2.360 | 190 |
+| `run_004_manual_shift_qit` | Lasso | 22.947 | 26.404 | -0.007 | -0.110 | -0.111 | 2.262 | 190 |
+| `run_004_manual_shift_qit` | XGBoost | 24.294 | 28.542 | -0.176 | -0.017 | -0.066 | 2.632 | 190 |
+| `run_004_manual_shift_qit` | LightGBM | 24.627 | 28.498 | -0.173 | -0.028 | -0.030 | 2.955 | 190 |
+| `run_004_manual_shift_qit` | RandomForest | 24.838 | 29.043 | -0.218 | -0.094 | -0.102 | 2.435 | 190 |
+
 ## Legacy notebook reference
 
-The old result documents (now in `docs/reports/archive/legacy_results/`) reported, for the auto-shift data with feature selection done **before** CV:
+The old result documents (now in `docs/reports/archive/legacy_results/`) reported, for the auto-shift data with feature selection done **before** CV. Their labels were wrong: `Note composite_WPPSI` was QIV (verbal IQ), not QIT, and `NS Verb._WPPSI` / `NS Perf._WPPSI` were the COM / CUB subtests.
 
-| Target | Best legacy model | Legacy MAE |
-|---|---|---:|
-| `Note composite_WPPSI` | BayesianRidge | 11.64 |
-| `NS Verb._WPPSI` | BayesianRidge | 2.16 |
-| `NS Perf._WPPSI` | BayesianRidge | 1.72 |
-| `Rang percentile_WPPSI` | BayesianRidge | 23.66 |
+| Old label | Actual variable | Best legacy model | Legacy MAE |
+|---|---|---|---:|
+| `Note composite_WPPSI` | QIV (verbal IQ) | BayesianRidge | 11.64 |
+| `NS Verb._WPPSI` | COM subtest | BayesianRidge | 2.16 |
+| `NS Perf._WPPSI` | CUB subtest | BayesianRidge | 1.72 |
+| `Rang percentile_WPPSI` | QIV percentile | BayesianRidge | 23.66 |
 
 Use these as a sanity floor, not as a target: the new numbers cannot be directly compared because the leakage was removed.
 

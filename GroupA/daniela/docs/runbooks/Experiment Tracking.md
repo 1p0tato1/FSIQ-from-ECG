@@ -18,8 +18,10 @@ GroupA/daniela/
 ├── experiments/
 │   ├── config.yaml
 │   └── runs/
-│       ├── run_001_auto_shift/
-│       └── run_002_manual_shift/
+│       ├── run_001_auto_shift/       # legacy: wrong target labels
+│       ├── run_002_manual_shift/     # legacy: wrong target labels
+│       ├── run_003_auto_shift_qit/
+│       └── run_004_manual_shift_qit/
 ├── notebooks/
 │   ├── exploratory_correlation.ipynb
 │   └── model_comparison.ipynb
@@ -37,7 +39,7 @@ Add an entry under `runs:` in `experiments/config.yaml`:
 
 ```yaml
 runs:
-  - id: run_003_my_idea
+  - id: run_005_my_idea
     preprocessing:
       shift_repair: auto
     source: clean_data_auto
@@ -53,7 +55,7 @@ runs:
 python -m src.preprocessing --shift-repair auto
 python -m src.merge --source clean_data_auto
 python -m src.features --source clean_data_auto
-python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift
+python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit
 
 python -m src.summarize
 ```

@@ -1,0 +1,54 @@
+{
+  "run_id": "run_004_manual_shift_qit",
+  "timestamp_utc": "2026-11-29T20:06:41.033292+00:00",
+  "git_commit": "123ff5e32673a41ed55e5dd1c053dda77f94f81e",
+  "config_hash": "cee29e0c5848296c5f7d0231945959fad93122229025cf2cc9cb73756693ffb4",
+  "config_path": "/home/daniela-pachon/Documents/Studium/WS26-27/BIP Proyect/FSIQ-from-ECG/GroupA/daniela/experiments/config.yaml",
+  "source": "clean_data_manual",
+  "feature_file": "/home/daniela-pachon/Documents/Studium/WS26-27/BIP Proyect/FSIQ-from-ECG/data/clean_data_manual/merged_dataset_features.csv",
+  "n_subjects": 191,
+  "n_features": 59,
+  "targets": [
+    "Note composite QIT_WPPSI",
+    "Note composite QIV_WPPSI",
+    "Note composite QIP_WPPSI",
+    "Rang percentile QIT_WPPSI"
+  ],
+  "models": [
+    "Ridge",
+    "Lasso",
+    "ElasticNet",
+    "BayesianRidge",
+    "RandomForest",
+    "LightGBM",
+    "XGBoost",
+    "SVR"
+  ],
+  "best_models": {
+    "Note composite QIT_WPPSI": "BayesianRidge",
+    "Note composite QIV_WPPSI": "SVR",
+    "Note composite QIP_WPPSI": "SVR",
+    "Rang percentile QIT_WPPSI": "Ridge"
+  },
+  "predictions_rows": 190,
+  "complete_case_subjects": 190,
+  "cv": {
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "repeats": 1,
+    "scoring": "neg_mean_absolute_error"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "shap": "0.54.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  }
+}

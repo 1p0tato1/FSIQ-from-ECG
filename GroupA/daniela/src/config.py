@@ -23,11 +23,15 @@ DEFAULT_CONFIG = DANIELA_DIR / "experiments" / "config.yaml"
 # Fallback if the marker-based search below cannot find the repository root.
 DEFAULT_PROJECT_ROOT = DANIELA_DIR.parent.parent
 
+# WPPSI targets.  The names combine the group label and the real variable name
+# from the two header rows (see ``merge._wppsi_column_names``).  Using only the
+# group label silently selects the first sub-column of each block, e.g.
+# ``Note composite`` -> QIV (verbal IQ) instead of QIT (FSIQ).
 DEFAULT_TARGETS = [
-    "Note composite_WPPSI",
-    "NS Verb._WPPSI",
-    "NS Perf._WPPSI",
-    "Rang percentile_WPPSI",
+    "Note composite QIT_WPPSI",   # Full-scale IQ (FSIQ)
+    "Note composite QIV_WPPSI",   # Verbal IQ
+    "Note composite QIP_WPPSI",   # Performance IQ
+    "Rang percentile QIT_WPPSI",  # FSIQ percentile rank
 ]
 
 DEFAULT_ID_COLUMNS = [

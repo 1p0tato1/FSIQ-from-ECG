@@ -9,17 +9,17 @@ directory.
 From `GroupA/daniela`:
 
 ```shell
-python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift
-python -m src.train --config experiments/config.yaml --run-id run_002_manual_shift
+python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit
+python -m src.train --config experiments/config.yaml --run-id run_004_manual_shift_qit
 ```
 
 Useful overrides for quick checks:
 
 ```shell
-python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift \
-    --targets "Note composite_WPPSI" --models Ridge SVR --n-jobs 4
+python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit \
+    --targets "Note composite QIT_WPPSI" --models Ridge SVR --n-jobs 4
 
-python -m src.train --config experiments/config.yaml --run-id run_001_auto_shift \
+python -m src.train --config experiments/config.yaml --run-id run_003_auto_shift_qit \
     --source clean_data_manual          # override the run's source directory
 ```
 
@@ -152,10 +152,23 @@ child_id,repeat,fold,true_<target>,predicted_<target>,pred_<target>,...
 Cross-group compatibility was verified by feeding a run's `predictions.csv`
 (plus a folds/cohort table derived from it) to `evaluate_model.evaluate()`.
 
-Note: `NS Verb._WPPSI` and `NS Perf._WPPSI` are scaled WPPSI sub-scores (roughly
-7–16), not IQ-scale values. `evaluate_model.py` emits a heuristic warning that
-their predictions are not around 100; that warning is expected for these two
+Note: `NS Verb. COM_WPPSI` and `NS Perf. CUB_WPPSI` are scaled WPPSI sub-scores
+(roughly 7–16), not IQ-scale values. `evaluate_model.py` emits a heuristic warning
+that their predictions are not around 100; that warning is expected for these two
 targets.
+
+The four configured targets are the unambiguous combined names from the two WPPSI
+header rows:
+
+| Target | Meaning |
+|---|---|
+| `Note composite QIT_WPPSI` | Full-scale IQ (FSIQ / QIT) |
+| `Note composite QIV_WPPSI` | Verbal IQ (QIV) |
+| `Note composite QIP_WPPSI` | Performance IQ (QIP) |
+| `Rang percentile QIT_WPPSI` | FSIQ percentile rank |
+
+Before 2026-11-29 the group-only names were used. `Note composite_WPPSI` was
+actually QIV, not QIT; see `personal-work/2026-11-29_Correccion_targets_WPPSI_v1.md`.
 
 ### Loading a saved model
 
@@ -165,9 +178,10 @@ The pipeline contains `src.feature_selection.FeatureSelector`, so Python needs
 ```python
 from src.models import load_model, load_target_model
 
-models = load_model("experiments/runs/run_001_auto_shift/model.pkl")
+models = load_model("experiments/runs/run_003_auto_shift_qit/model.pkl")
 best_full_scale = load_target_model(
-    "experiments/runs/run_001_auto_shift/model.pkl", "Note composite_WPPSI")
+    "experiments/runs/run_003_auto_shift_qit/model.pkl",
+    "Note composite QIT_WPPSI")
 predictions = best_full_scale.predict(X_new)
 ```
 
@@ -176,22 +190,24 @@ pipeline directly.
 
 ## Known result
 
-All models are close to or worse than the mean baseline (negative R²). This is
-the known weak-signal result, not a bug in the restructure. The point of the new
-layout is to make experiments cheap and honest, not to promise higher accuracy.
+All models are close to or worse than the mean baseline (R² around 0 or
+negative). This is the known weak-signal result, not a bug in the restructure.
+The point of the layout is to make experiments cheap and honest, not to promise
+higher accuracy.
 
 For reference, the old auto-shift notebooks reported (with feature selection
-outside CV):
+outside CV). The old labels were wrong: `Note composite_WPPSI` was QIV (verbal
+IQ), not QIT, and `NS Verb._WPPSI` / `NS Perf._WPPSI` were the COM / CUB
+subtests. The corrected runs use the names in the target table above.
 
-| Target | Model | MAE |
-|---|---|---:|
-| `Note composite_WPPSI` | BayesianRidge | 11.64 |
-| `NS Verb._WPPSI` | BayesianRidge | 2.16 |
-| `NS Perf._WPPSI` | BayesianRidge | 1.72 |
-| `Rang percentile_WPPSI` | BayesianRidge | 23.66 |
+| Old label | Actual variable | Model | MAE |
+|---|---|---|---:|
+| `Note composite_WPPSI` | QIV (verbal IQ) | BayesianRidge | 11.64 |
+| `NS Verb._WPPSI` | COM subtest | BayesianRidge | 2.16 |
+| `NS Perf._WPPSI` | CUB subtest | BayesianRidge | 1.72 |
+| `Rang percentile_WPPSI` | QIV percentile | BayesianRidge | 23.66 |
 
-The first value is essentially the mean-predictor baseline. See
-`results/SUMMARY.md` for the current, leakage-free numbers.
+See `results/SUMMARY.md` for the current numbers.
 
 ## Related
 

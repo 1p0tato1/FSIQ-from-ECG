@@ -18,16 +18,20 @@ dataset, before cross-validation. That leaks test information, so the values are
 optimistic and not directly comparable to the current leakage-free metrics in
 `experiments/runs/*/metrics.json`.
 
-For context, the old best auto-shift MAEs were approximately:
+For context, the old best auto-shift MAEs were approximately as follows. Their
+labels are wrong: `Note composite_WPPSI` was QIV (verbal IQ), not QIT;
+`NS Verb._WPPSI` and `NS Perf._WPPSI` were the COM and CUB subtests;
+`Rang percentile_WPPSI` was the QIV percentile.
 
-| Target | Model | MAE |
-|---|---|---:|
-| `Note composite_WPPSI` | BayesianRidge | 11.64 |
-| `NS Verb._WPPSI` | BayesianRidge | 2.16 |
-| `NS Perf._WPPSI` | BayesianRidge | 1.72 |
-| `Rang percentile_WPPSI` | BayesianRidge | 23.66 |
+| Old label | Actual variable | Model | MAE |
+|---|---|---|---:|
+| `Note composite_WPPSI` | QIV (verbal IQ) | BayesianRidge | 11.64 |
+| `NS Verb._WPPSI` | COM subtest | BayesianRidge | 2.16 |
+| `NS Perf._WPPSI` | CUB subtest | BayesianRidge | 1.72 |
+| `Rang percentile_WPPSI` | QIV percentile | BayesianRidge | 23.66 |
 
-The first value is close to the mean-predictor baseline.
+The first value is close to the QIV mean-predictor baseline (11.60), not the FSIQ
+baseline (10.47).
 
 ## `legacy_docs/`
 

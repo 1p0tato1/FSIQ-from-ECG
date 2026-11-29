@@ -61,6 +61,32 @@ Non-key columns receive a source suffix:
 The merge key `Numéro` is not suffixed. This prevents collisions such as
 `Monogramme`, `DDN`, `Date` or `Recorder` across sources.
 
+### WPPSI two-row header
+
+The WPPSI export has two header rows:
+
+1. group labels, written only in the first cell of each merged block:
+   `NS Verb.`, `NS Perf.`, `Note composite`, `Rang percentile`,
+   `Intervalle de confiance (95%)`;
+2. the real variable names: `QIV`, `QIP`, `QIT`, `NCL`, `COM`, `CUB`, ...
+
+`src/merge.py` forward-fills the group labels and combines both rows, so the
+WPPSI columns become unambiguous, for example:
+
+| Combined name | Meaning |
+|---|---|
+| `Note composite QIT_WPPSI` | Full-scale IQ (FSIQ / QIT) |
+| `Note composite QIV_WPPSI` | Verbal IQ (QIV) |
+| `Note composite QIP_WPPSI` | Performance IQ (QIP) |
+| `Rang percentile QIT_WPPSI` | FSIQ percentile rank |
+| `NS Verb. COM_WPPSI` | Comprehension subtest |
+| `NS Perf. CUB_WPPSI` | Cubes subtest |
+
+**Do not use the old group-only names.** Before the 2026-11-29 correction, only
+the first header row was used, so `Note composite_WPPSI` silently selected QIV
+(verbal IQ), not QIT. The old runs `run_001_*` and `run_002_*` are kept as
+legacy; `run_003_*` and `run_004_*` use the corrected names.
+
 ## Output
 
 ```text
@@ -77,10 +103,12 @@ path.
 
 After the merge, the date-of-birth columns are compared:
 
-- `Col2_WPPSI` — WPPSI DOB (the two-row WPPSI header means this column is named
-  by position after the group-label header row is used)
+- `DDN_WPPSI` — WPPSI DOB (combined from the two-row WPPSI header)
 - `DDN_Linear`
 - `DDN_NonLinear`
+
+The old positional name `Col2_WPPSI` is still accepted as a fallback for merged
+files produced before the header fix.
 
 If the dates differ for a subject, the mismatch is reported. A missing DOB
 column is reported as a skipped check, not treated as an error.

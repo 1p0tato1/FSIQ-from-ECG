@@ -1,0 +1,6 @@
+{
+  "Note composite QIT_WPPSI": "Lasso",
+  "Note composite QIV_WPPSI": "Lasso",
+  "Note composite QIP_WPPSI": "SVR",
+  "Rang percentile QIT_WPPSI": "BayesianRidge"
+}
