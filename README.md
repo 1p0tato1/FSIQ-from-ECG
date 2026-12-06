@@ -33,12 +33,11 @@ The models are in each folder, the methods are still to be decided. In the root 
 │   ├── HRV_NonLineaire_Full.csv
 │   └── Résultats WPPSI III.csv
 ├── Group A
-│   ├── Regression Method 1
-│   │   └── method1.ipynb
-│   └── Regression Method 2
-│       └── method2.ipynb
+│   ├── Mateo
+│   └── Jade
+│   └── Thomas
+│   └── Daniela
 ├── Group B
-│   └── groupb.ipynb
 ├── README.md
 ├── requirements.txt
 └── model_evaluation.py

@@ -1,6 +1,6 @@
 # Experiment summary
 
-Generated: 2026-11-29 21:06
+Generated: 2026-11-29 21:57
 
 Metrics are computed on out-of-fold predictions with feature selection **inside** each CV fold. They are therefore more conservative than the old notebook tables, which selected features once on the full dataset.
 
@@ -14,8 +14,8 @@ Negative R² means the model is worse than predicting the training-fold mean —
 |---|---|---:|---:|---|---|
 | `run_001_auto_shift` | `clean_data_auto` | 190 | 59 | Note composite_WPPSI: Lasso, NS Verb._WPPSI: Lasso, NS Perf._WPPSI: SVR, Rang percentile_WPPSI: ElasticNet | `0d93d250` |
 | `run_002_manual_shift` | `clean_data_manual` | 191 | 59 | Note composite_WPPSI: SVR, NS Verb._WPPSI: SVR, NS Perf._WPPSI: Lasso, Rang percentile_WPPSI: SVR | `0d93d250` |
-| `run_003_auto_shift_qit` | `clean_data_auto` | 190 | 59 | Note composite QIT_WPPSI: Lasso, Note composite QIV_WPPSI: Lasso, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: BayesianRidge | `123ff5e3` |
-| `run_004_manual_shift_qit` | `clean_data_manual` | 191 | 59 | Note composite QIT_WPPSI: BayesianRidge, Note composite QIV_WPPSI: SVR, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: Ridge | `123ff5e3` |
+| `run_003_auto_shift_qit` | `clean_data_auto` | 190 | 59 | Note composite QIT_WPPSI: Lasso, Note composite QIV_WPPSI: Lasso, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: BayesianRidge | `8d7c3d61` |
+| `run_004_manual_shift_qit` | `clean_data_manual` | 191 | 59 | Note composite QIT_WPPSI: BayesianRidge, Note composite QIV_WPPSI: SVR, Note composite QIP_WPPSI: SVR, Rang percentile QIT_WPPSI: Ridge | `8d7c3d61` |
 
 ## Best model per target
 

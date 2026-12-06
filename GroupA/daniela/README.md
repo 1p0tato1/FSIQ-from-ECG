@@ -22,7 +22,6 @@ GroupA/daniela/
 ├── notebooks/               # exploration only
 ├── docs/
 │   ├── runbooks/
-│   └── reports/Antwort/     # German theory / math documents
 ├── results/SUMMARY.md
 └── ../../data/              # raw + derived data (local only, gitignored)
 ```

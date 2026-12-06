@@ -1,8 +1,8 @@
 {
   "run_id": "run_003_auto_shift_qit",
-  "timestamp_utc": "2026-11-29T20:05:42.899707+00:00",
-  "git_commit": "123ff5e32673a41ed55e5dd1c053dda77f94f81e",
-  "config_hash": "cee29e0c5848296c5f7d0231945959fad93122229025cf2cc9cb73756693ffb4",
+  "timestamp_utc": "2026-11-29T20:56:50.346981+00:00",
+  "git_commit": "8d7c3d618631fbe55d5c79cd93882f075f634227",
+  "config_hash": "42d16e89a33f71f9c4688f427a0c203096a98637920090856d447cbbaae65782",
   "config_path": "/home/daniela-pachon/Documents/Studium/WS26-27/BIP Proyect/FSIQ-from-ECG/GroupA/daniela/experiments/config.yaml",
   "source": "clean_data_auto",
   "feature_file": "/home/daniela-pachon/Documents/Studium/WS26-27/BIP Proyect/FSIQ-from-ECG/data/clean_data_auto/merged_dataset_features.csv",
